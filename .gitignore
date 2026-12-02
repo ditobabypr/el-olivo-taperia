@@ -2,3 +2,7 @@ node_modules/
 dist/
 .astro/
 ElOl/
+
+# originales pesados (se quedan en disco, fuera de git) y copias antiguas
+fotos-originales/
+_versiones/

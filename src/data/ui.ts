@@ -29,15 +29,10 @@ export interface Ui {
   close: string;
   empty: string;
   clear: string;
-  howItWorks: string;
   added: string;        // aviso para lector de pantalla; usa {name} {n}
   removed: string;
-  helpTitle: string;
-  helpAsk: string;
-  helpBody: string;
   helpNot: string;
   helpEnd: string;
-  helpOk: string;
   skip: string;
   footerNote: string;
 }
@@ -68,15 +63,10 @@ export const ui: Record<Lang, Ui> = {
     close: 'Cerrar',
     empty: 'Todavía no has apuntado nada.',
     clear: 'Vaciar mi selección',
-    howItWorks: '¿Cómo funciona?',
     added: '{name} añadido. Llevas {n} en tu selección.',
     removed: '{name} quitado. Llevas {n} en tu selección.',
-    helpTitle: 'Apunta aquí lo que quieras pedir',
-    helpAsk: '¿Sueles apuntar en las notas del móvil lo que quieres pedir?',
-    helpBody: 'Aquí puedes guardar tus platos mientras miras la carta y ver cuánto llevas aproximadamente.',
     helpNot: 'NO ES UN PEDIDO.',
     helpEnd: 'Es simplemente tu lista para cuando llegue el momento de pedir.',
-    helpOk: 'ENTENDIDO',
     skip: 'Saltar al contenido',
     footerNote: 'Precios en euros.',
   },
@@ -105,15 +95,10 @@ export const ui: Record<Lang, Ui> = {
     close: 'Close',
     empty: 'You have not noted anything yet.',
     clear: 'Clear my selection',
-    howItWorks: 'How does it work?',
     added: '{name} added. You have {n} in your selection.',
     removed: '{name} removed. You have {n} in your selection.',
-    helpTitle: 'Note down what you would like to order',
-    helpAsk: 'Do you usually write down your order in your phone notes?',
-    helpBody: 'Here you can save your dishes while you browse the menu and see roughly how much you have so far.',
     helpNot: 'THIS IS NOT AN ORDER.',
     helpEnd: 'It is simply your list for when it is time to order.',
-    helpOk: 'GOT IT',
     skip: 'Skip to content',
     footerNote: 'Prices in euros.',
   },
@@ -142,15 +127,10 @@ export const ui: Record<Lang, Ui> = {
     close: 'Schließen',
     empty: 'Sie haben noch nichts notiert.',
     clear: 'Auswahl leeren',
-    howItWorks: 'Wie funktioniert das?',
     added: '{name} hinzugefügt. Sie haben {n} in Ihrer Auswahl.',
     removed: '{name} entfernt. Sie haben {n} in Ihrer Auswahl.',
-    helpTitle: 'Notieren Sie hier, was Sie bestellen möchten',
-    helpAsk: 'Notieren Sie Ihre Bestellung sonst in den Notizen Ihres Handys?',
-    helpBody: 'Hier können Sie Ihre Gerichte beim Stöbern in der Speisekarte merken und sehen, wie viel es ungefähr ist.',
     helpNot: 'DAS IST KEINE BESTELLUNG.',
     helpEnd: 'Es ist einfach Ihre Liste für den Moment, in dem Sie bestellen möchten.',
-    helpOk: 'VERSTANDEN',
     skip: 'Zum Inhalt springen',
     footerNote: 'Preise in Euro.',
   },

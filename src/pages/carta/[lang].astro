@@ -8,7 +8,7 @@ import Placeholder from '../../components/Placeholder.astro';
 import Frame from '../../components/carta/Frame.astro';
 import Leaf from '../../components/carta/Leaf.astro';
 import Dish from '../../components/carta/Dish.astro';
-import SelectionUI from '../../components/carta/SelectionUI.astro';
+import Cuenta from '../../components/carta/Cuenta.astro';
 import { LANGS, type Lang } from '../../data/menu';
 import { ui } from '../../data/ui';
 import { buildSections } from '../../lib/menu';
@@ -110,7 +110,7 @@ const menuLd = {
     <span class="cm-corner" aria-hidden="true"></span>
   </div>
 
-  <SelectionUI ui={u} />
+  <Cuenta ui={u} lang={lang} />
 
   <script>
     import '../../scripts/menu-nav';

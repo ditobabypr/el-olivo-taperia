@@ -10,7 +10,6 @@ import { nav, site } from '../data/site';
     <nav class="nav__links" aria-label="Principal">
       {nav.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
-    <a class="btn btn--sm nav__cta" href="/carta">Ver carta</a>
     <button class="nav__burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
       <span></span><span></span>
     </button>
@@ -20,7 +19,6 @@ import { nav, site } from '../data/site';
       {nav.map((l, i) => <a href={l.href}><small>0{i + 1}</small>{l.label}</a>)}
     </nav>
     <div class="menu__foot">
-      <a class="btn" href="/carta">Ver carta</a>
       <a class="menu__tel" href={site.phoneHref}>{site.phone}</a>
     </div>
   </div>
@@ -39,4 +37,8 @@ import { nav, site } from '../data/site';
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
   addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+  // cabecera con fondo sólido y línea al bajar del primer pantallazo
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 </script>

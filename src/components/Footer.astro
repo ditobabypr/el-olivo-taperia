@@ -1,25 +1,35 @@
 ---
-import { site } from '../data/site';
+import { nav, site } from '../data/site';
 ---
 <footer class="footer">
   <div class="wrap footer__grid">
-    <div>
+    <div class="footer__id">
+      <img class="footer__tree" src="/brand/olivo-marca.png" alt="" width="56" height="56" loading="lazy" />
       <p class="footer__brand">El Olivo <em>Tapería</em></p>
-      <p class="eyebrow eyebrow--light">Nerja · Málaga</p>
+      <p class="footer__claim">Tapas con carácter. Sabores para compartir.</p>
     </div>
-    <nav aria-label="Pie de página" class="footer__links">
-      <a href="/carta">Carta</a>
-      <a href={site.mapsUrl}>Cómo llegar</a>
-      <a href="/#resenas">Reseñas</a>
-      <a href={site.instagramUrl}>Instagram</a>
+    <nav aria-label="Pie de página" class="footer__col">
+      <h2 class="footer__h">Navegación</h2>
+      {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href="/#resenas">Opiniones</a>
+      {site.instagramUrl && <a href={site.instagramUrl} target="_blank" rel="noopener">Instagram</a>}
     </nav>
-    <address class="footer__addr">
-      {site.address.street}<br />{site.address.city}, {site.address.region}<br />
+    <div class="footer__col">
+      <h2 class="footer__h">Visítanos</h2>
+      <address>
+        {site.address.street}<br />{site.address.postal} {site.address.city}, {site.address.region}
+      </address>
       <a href={site.phoneHref}>{site.phone}</a>
-    </address>
+      <a href={site.mapsUrl} target="_blank" rel="noopener">Google Maps</a>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__h">Horario</h2>
+      <p>{site.hours.open.days}<br />{site.hours.open.slots.join(' · ')}</p>
+      <p class="footer__muted">{site.hours.closed.days}: {site.hours.closed.label.toLowerCase()}</p>
+    </div>
   </div>
   <div class="wrap footer__legal">
-    <span>© 2026 {site.name}</span>
-    <span>Diseño inicial · contenido provisional</span>
+    <span>© {new Date().getFullYear()} {site.name} · Nerja</span>
+    <a href="#top">Volver arriba ↑</a>
   </div>
 </footer>

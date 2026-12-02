@@ -5,6 +5,7 @@
 import type { Dish, Lang } from '../../data/menu';
 import type { Ui } from '../../data/ui';
 import { formatPrice } from '../../lib/format';
+import { dishOptions } from '../../lib/cuenta/catalog';
 
 interface Props { dish: Dish; lang: Lang; ui: Ui; nested?: boolean }
 const { dish, lang, ui, nested = false } = Astro.props;
@@ -13,16 +14,8 @@ const t = dish.translations[lang];
 const selectable = dish.selectable !== false;
 const Tag = nested ? 'h4' : 'h3';
 
-interface Row { key: string; label?: string; price: number | null; text: string }
-const rows: Row[] = [];
-if (dish.pricing.type === 'single') {
-  rows.push({ key: dish.id, price: dish.pricing.price, text: formatPrice(dish.pricing.price) });
-} else if (dish.pricing.type === 'sizes') {
-  rows.push({ key: `${dish.id}:half`, label: ui.half, price: dish.pricing.half, text: formatPrice(dish.pricing.half) });
-  rows.push({ key: `${dish.id}:full`, label: ui.full, price: dish.pricing.full, text: formatPrice(dish.pricing.full) });
-} else {
-  rows.push({ key: dish.id, price: null, text: ui.consult });
-}
+// Mismas claves que el catálogo de la cuenta (src/lib/cuenta/catalog.ts)
+const rows = dishOptions(dish, ui).map((o) => ({ ...o, text: o.price === null ? ui.consult : formatPrice(o.price) }));
 ---
 <li class="cm-dish" data-dish={dish.id}>
   {dish.image?.src && (
@@ -39,7 +32,7 @@ if (dish.pricing.type === 'single') {
           ? <span class="cm-buy__price cm-buy__price--consult">{r.text}</span>
           : <data class="cm-buy__price" value={r.price}>{r.text}</data>}
         {selectable && (
-          <div class="cm-qty" data-key={r.key} data-name={t.name} data-label={r.label ?? ''} data-price={r.price ?? ''} data-n="0">
+          <div class="cm-qty" data-key={r.key} data-n="0">
             <button type="button" class="cm-qty__btn cm-qty__dec" data-act="dec" aria-label={`${ui.remove}: ${t.name}${r.label ? ` (${r.label})` : ''}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
             </button>

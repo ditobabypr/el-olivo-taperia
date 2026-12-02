@@ -1,6 +1,7 @@
 /**
  * Optimiza las fotos: lee fotos-originales/{carta,web}/ y escribe WebP ligero en public/fotos/{carta,web}/.
  * Uso: npm run fotos   (corrige la orientación EXIF, máx. 1400 px de ancho).
+ * Además crea nombre-720.webp (versión ligera para móvil; la web la usa en srcset).
  * El nombre del fichero final = nombre del original sin espacios/acentos (según ALIAS) .webp
  */
 import sharp from 'sharp';
@@ -27,5 +28,6 @@ for (const dir of ['carta', 'web']) {
     const dest = join(out, `${ALIAS[name] ?? name}.webp`);
     const info = await sharp(join(src, f)).rotate().resize({ width: MAX_W, withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest);
     console.log(`${dir}/${f} → ${dest} (${Math.round(info.size / 1024)} KB, ${info.width}×${info.height})`);
+    await sharp(join(src, f)).rotate().resize({ width: 720, withoutEnlargement: true }).webp({ quality: 78 }).toFile(dest.replace(/\.webp$/, '-720.webp'));
   }
 }

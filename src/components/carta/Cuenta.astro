@@ -1,0 +1,176 @@
+---
+/**
+ * Mi selección / Cuenta de grupo: barra inferior, "¿para quién?", panel de cuenta y diálogos.
+ * NO es un pedido: nada sale del teléfono. La cuenta se guarda solo en este navegador (localStorage).
+ * Lógica: src/lib/cuenta/*  ·  Controlador: src/scripts/cuenta.ts  ·  Textos: src/data/ui.ts + src/data/ui-cuenta.ts
+ */
+import type { Lang } from '../../data/menu';
+import type { Ui } from '../../data/ui';
+import { cuentaUi } from '../../data/ui-cuenta';
+import { buildCatalog } from '../../lib/cuenta/catalog';
+
+interface Props { ui: Ui; lang: Lang }
+const { ui, lang } = Astro.props;
+const c = cuentaUi[lang];
+const data = { ui, c, catalog: buildCatalog(lang, ui) };
+const noteIcon = '<path d="M6 3.5h9l3 3V20.5H6z" /><path d="M9 11h6M9 14.5h6M9 18h3.5" />';
+const close = '<path d="M6 6l12 12M18 6L6 18" />';
+---
+<div class="cm-dock" id="cm-dock">
+  <div class="cm-who" id="cm-who" hidden>
+    <span class="cm-who__label" id="cm-who-label">{c.whoLabel}</span>
+    <div class="cm-who__scroll" id="cm-who-list" role="group" aria-labelledby="cm-who-label"></div>
+  </div>
+  <button type="button" class="cm-bar" id="cm-bar" aria-haspopup="dialog" aria-controls="cm-sheet" data-n="0">
+    <svg class="cm-bar__icon" viewBox="0 0 24 24" aria-hidden="true" set:html={noteIcon} />
+    <span class="cm-bar__text">
+      <span class="cm-bar__title">{ui.mySelection}</span>
+      <span class="cm-bar__count" hidden></span>
+    </span>
+    <span class="cm-bar__total" hidden></span>
+  </button>
+</div>
+
+<!-- 1 · Bienvenida: individual o grupo -->
+<dialog class="cm-modal cm-start" id="cm-start" aria-labelledby="cm-start-title">
+  <div class="cm-modal__panel">
+    <svg class="cm-help__icon" viewBox="0 0 24 24" aria-hidden="true" set:html={noteIcon} />
+    <h2 id="cm-start-title" tabindex="-1" autofocus>{c.startTitle}</h2>
+    <p class="cm-start__lead">{c.startLead}</p>
+    <p class="cm-start__warn" id="cm-start-warn" hidden></p>
+    <div class="cm-start__resume" id="cm-start-resume" hidden>
+      <button type="button" class="cm-choice cm-choice--resume" data-start="resume">
+        <span class="cm-choice__title" id="cm-resume-title"></span>
+        <span class="cm-choice__desc" id="cm-resume-meta"></span>
+      </button>
+      <p class="cm-start__or">{c.resumeOr}</p>
+    </div>
+    <div class="cm-start__choices">
+      <button type="button" class="cm-choice" data-start="solo">
+        <span class="cm-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></svg></span>
+        <span class="cm-choice__title">{c.startSolo}</span>
+        <span class="cm-choice__desc">{c.startSoloDesc}</span>
+      </button>
+      <button type="button" class="cm-choice cm-choice--group" data-start="group">
+        <span class="cm-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3" /><circle cx="16.5" cy="9" r="3" /><path d="M2.5 19.5c.6-3 2.7-4.7 5.5-4.7s4.9 1.7 5.5 4.7M12.5 15.4c1-.4 2.3-.6 4-.6 2.8 0 4.9 1.7 5.5 4.7" /></svg></span>
+        <span class="cm-choice__title">{c.startGroup}</span>
+        <span class="cm-choice__desc">{c.startGroupDesc}</span>
+      </button>
+    </div>
+    <p class="cm-help__not"><strong>{ui.helpNot}</strong><br />{ui.helpEnd}</p>
+    <button type="button" class="cm-link cm-start__browse" data-start="browse">{c.startBrowse}</button>
+  </div>
+</dialog>
+
+<!-- 2 · Crear / editar el grupo -->
+<dialog class="cm-modal cm-group" id="cm-group" aria-labelledby="cm-group-title">
+  <form class="cm-modal__panel" id="cm-group-form" method="dialog" novalidate>
+    <header class="cm-modal__head">
+      <h2 id="cm-group-title">{c.setupTitle}</h2>
+      <button type="button" class="cm-x" data-close aria-label={ui.close}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={close} /></button>
+    </header>
+    <label class="cm-field">
+      <span class="cm-field__label">{c.groupName}</span>
+      <input class="cm-input cm-input--big" id="cm-group-name" type="text" maxlength="30" autocomplete="off" placeholder={c.groupNamePh} enterkeyhint="next" />
+    </label>
+    <fieldset class="cm-field">
+      <legend class="cm-field__label">{c.whoSits}</legend>
+      <ul class="cm-people" id="cm-people"></ul>
+      <div class="cm-addp">
+        <input class="cm-input" id="cm-new-person" type="text" maxlength="30" autocomplete="off" placeholder={c.personPh} aria-label={c.personPh} enterkeyhint="done" />
+        <button type="button" class="cm-btn cm-btn--ghost" id="cm-add-person">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" /></svg>{c.addPerson}
+        </button>
+      </div>
+      <p class="cm-field__msg" id="cm-group-msg" role="alert"></p>
+    </fieldset>
+    <div class="cm-modal__actions">
+      <button type="submit" class="cm-btn" id="cm-group-save">{c.goToMenu}</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 3 · Panel de la cuenta -->
+<dialog class="cm-sheet" id="cm-sheet" aria-labelledby="cm-sheet-title">
+  <div class="cm-sheet__panel">
+    <div class="cm-sheet__handle" aria-hidden="true"></div>
+    <header class="cm-sheet__head">
+      <div class="cm-sheet__titles">
+        <h2 id="cm-sheet-title">{ui.mySelection}</h2>
+        <p class="cm-sheet__sub" id="cm-sheet-sub" hidden></p>
+      </div>
+      <button type="button" class="cm-x" data-close aria-label={ui.close}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={close} /></button>
+    </header>
+    <div class="cm-tabs" id="cm-tabs" role="tablist" hidden>
+      <button type="button" role="tab" id="cm-tab-people" aria-controls="cm-sheet-body" data-tab="people">{c.tabPeople}</button>
+      <button type="button" role="tab" id="cm-tab-dishes" aria-controls="cm-sheet-body" data-tab="dishes">{c.tabDishes}</button>
+      <button type="button" role="tab" id="cm-tab-total" aria-controls="cm-sheet-body" data-tab="total">{c.tabTotal}</button>
+    </div>
+    <div class="cm-sheet__body" id="cm-sheet-body"></div>
+    <footer class="cm-sheet__foot">
+      <div class="cm-total">
+        <span class="cm-total__label" id="cm-total-label">{ui.total}</span>
+        <strong class="cm-total__value" id="cm-total-value">0,00&nbsp;€</strong>
+      </div>
+      <p class="cm-total__consult" id="cm-total-consult" hidden></p>
+      <p class="cm-note">{ui.notAnOrder}</p>
+      <button type="button" class="cm-btn" data-close>{ui.keepBrowsing}</button>
+      <div class="cm-sheet__links" id="cm-sheet-links"></div>
+    </footer>
+  </div>
+</dialog>
+
+<!-- 4 · Repartir un plato -->
+<dialog class="cm-modal cm-assign" id="cm-assign" aria-labelledby="cm-assign-title">
+  <div class="cm-modal__panel">
+    <header class="cm-modal__head">
+      <div>
+        <h2 id="cm-assign-title"></h2>
+        <p class="cm-assign__unit" id="cm-assign-unit"></p>
+      </div>
+      <button type="button" class="cm-x" data-close aria-label={ui.close}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={close} /></button>
+    </header>
+    <div class="cm-assign__qty">
+      <span class="cm-field__label">{c.units}</span>
+      <div class="cm-qty cm-qty--row" id="cm-assign-qty" data-n="1">
+        <button type="button" class="cm-qty__btn cm-qty__dec" data-aqty="-1" aria-label={ui.remove}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+        <span class="cm-qty__n" aria-live="polite">1</span>
+        <button type="button" class="cm-qty__btn cm-qty__inc" data-aqty="1" aria-label={ui.add}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" /></svg></button>
+      </div>
+      <strong class="cm-assign__total" id="cm-assign-total"></strong>
+    </div>
+    <fieldset class="cm-field">
+      <legend class="cm-field__label">{c.whoPays}</legend>
+      <div class="cm-chips" id="cm-assign-people"></div>
+    </fieldset>
+    <div class="cm-seg" id="cm-assign-mode" role="radiogroup" aria-label={c.split}>
+      <button type="button" role="radio" data-mode="equal">{c.modeEqual}</button>
+      <button type="button" role="radio" data-mode="custom">{c.modeCustom}</button>
+    </div>
+    <ul class="cm-shares" id="cm-assign-shares"></ul>
+    <p class="cm-field__msg" id="cm-assign-msg" role="status"></p>
+    <div class="cm-modal__actions">
+      <button type="button" class="cm-btn" id="cm-assign-save">{c.saveSplit}</button>
+      <button type="button" class="cm-link cm-link--danger" id="cm-assign-remove">{c.removeDish}</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 5 · Confirmación de acciones que borran algo -->
+<dialog class="cm-modal cm-confirm" id="cm-confirm" aria-labelledby="cm-confirm-title" aria-describedby="cm-confirm-body">
+  <div class="cm-modal__panel">
+    <h2 id="cm-confirm-title"></h2>
+    <p id="cm-confirm-body"></p>
+    <div class="cm-modal__actions cm-modal__actions--row">
+      <button type="button" class="cm-btn cm-btn--ghost" data-confirm="no">{c.cancel}</button>
+      <button type="button" class="cm-btn cm-btn--danger" data-confirm="yes" id="cm-confirm-yes"></button>
+    </div>
+  </div>
+</dialog>
+
+<p class="cm-sr" id="cm-live" role="status" aria-live="polite"></p>
+<script type="application/json" id="cm-data" set:html={JSON.stringify(data)} />
+
+<script>
+  import '../../scripts/cuenta';
+</script>

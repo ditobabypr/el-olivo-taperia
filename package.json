@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "fotos": "node tools/optimizar-fotos.mjs"
+    "fotos": "node tools/optimizar-fotos.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/cuenta.test.ts"
   },
   "dependencies": {
     "astro": "^5.0.0"

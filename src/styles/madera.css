@@ -29,13 +29,6 @@
 .engrave__name { display: block; font: 600 2.1em/1 var(--serif); font-variation-settings: 'opsz' 144; letter-spacing: .03em; color: var(--engrave); text-shadow: 0 1px 0 rgba(255, 228, 185, .45); white-space: nowrap; }
 .engrave__sub { display: block; margin: .1em 0 0 .9em; font: 400 1.7em/1.2 'Mrs Saint Delafield', 'Caveat', cursive; color: var(--engrave); white-space: nowrap; -webkit-text-stroke: .35px var(--engrave); }
 
-/* ── landing: entrada a la carta como tabla de madera ── */
-.carta-in.wood { background: var(--wood) url('/brand/madera.svg') center / cover; }
-.carta-in.wood .eyebrow--light, .carta-in.wood .lead--light, .carta-in.wood .qrbox p { color: var(--engrave); }
-.carta-in.wood .display--light, .carta-in.wood .display--light em, .carta-in.wood .qrbox h3 { color: var(--engrave); }
-.carta-in.wood .btn--cream { background: var(--engrave); border-color: var(--engrave); color: #f7eddb; }
-.carta-in.wood .btn--cream:hover { background: #5a3418; border-color: #5a3418; }
-.carta-in.wood .qrbox { border-color: rgba(62, 36, 16, .35); }
 
 /* ── landing: un único olivo transparente que cruza hero + presentación ──
    La copa queda en la parte baja del hero; el tronco baja por detrás de la presentación,

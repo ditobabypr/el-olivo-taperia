@@ -1,0 +1,26 @@
+---
+/**
+ * Fotografía con carga optimizada: srcset 720/1400 px, lazy loading, medidas fijas (sin saltos de maquetación)
+ * y encuadre opcional. `priority` = la foto del primer pantallazo (se carga antes que el resto).
+ */
+import type { Foto } from '../data/fotos';
+interface Props {
+  foto: Foto;
+  class?: string;
+  sizes?: string;
+  priority?: boolean;
+  ratio?: string;      // '4 / 5'
+  position?: string;   // object-position, p. ej. '50% 30%'
+  reveal?: boolean;    // aparición suave al entrar en pantalla
+  [key: string]: unknown;
+}
+const { foto, class: cls = '', sizes = '(min-width: 56rem) 50vw, 100vw', priority = false, ratio, position, reveal = true, ...rest } = Astro.props;
+const srcset = foto.width > 720 ? `${foto.src.replace(/\.webp$/, '-720.webp')} 720w, ${foto.src} ${foto.width}w` : undefined;
+---
+<div class:list={['photo', cls]} style={ratio ? `aspect-ratio:${ratio}` : undefined} data-reveal={reveal ? '' : undefined} {...rest}>
+  <img
+    src={foto.src} srcset={srcset} sizes={srcset ? sizes : undefined} alt={foto.alt} width={foto.width} height={foto.height}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async"
+    style={position ? `object-position:${position}` : undefined}
+  />
+</div>

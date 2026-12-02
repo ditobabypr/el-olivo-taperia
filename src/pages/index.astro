@@ -1,63 +1,118 @@
 ---
+/**
+ * Landing de El Olivo Tapería. Textos y datos: src/data/site.ts · Fotos: src/data/fotos.ts
+ * Cada sección tiene su propia composición; todas comparten tipografía, paleta y ritmo.
+ */
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
+import Photo from '../components/Photo.astro';
 import OliveTreeGrowth from '../components/OliveTreeGrowth.astro';
-import Qr from '../components/Qr.astro';
-import { site, award, pillars } from '../data/site';
+import { site, award, pillars, reviews } from '../data/site';
+import { fotos } from '../data/fotos';
 ---
 <Base>
-  <!-- 01 HERO + 02 PRESENTACIÓN comparten el olivo de fondo (.tree-zone) -->
+  <!-- 01 HERO + 02 EL OLIVO comparten el olivo de fondo (.tree-zone) -->
   <div class="tree-zone">
-  <!-- 01 HERO -->
-  <section class="hero" id="inicio">
+
+  <!-- 01 HERO: marca + fotografía protagonista en arco + olivo que crece -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
     <div class="wrap hero__grid">
-      <div class="hero__copy">
+      <div class="hero__brand">
         <p class="eyebrow" data-reveal>Nerja · Málaga</p>
-        <h1 class="hero__title" data-reveal>
+        <h1 class="hero__title" id="hero-title" data-reveal>
           <span>El Olivo</span>
           <em>Tapería</em>
         </h1>
-        <p class="hero__sub" data-reveal>Tapas con carácter.<br />Sabores para compartir.</p>
+      </div>
+
+      <div class="hero__media">
+        <Photo foto={fotos.rotuloExterior} class="hero__photo" priority position="45% 35%" sizes="(min-width: 56rem) 34vw, 80vw" />
+        <div class="hero__tree" data-reveal style="--d:250ms">
+          <OliveTreeGrowth />
+        </div>
+      </div>
+
+      <div class="hero__copy">
+        <p class="hero__lede" data-reveal>Hay momentos que saben mejor <em>alrededor de una mesa.</em></p>
+        <p class="hero__sub" data-reveal>Tapas con carácter, cocina mediterránea y platos pensados para compartir con los tuyos, sin prisas.</p>
         <div class="hero__cta" data-reveal>
-          <a class="btn" href="/carta">Ver carta</a>
-          <a class="btn btn--ghost" href={site.mapsUrl}>Cómo llegar</a>
+          <a class="btn" href="#cocina">Descubrir la carta</a>
+          <a class="btn btn--ghost" href="#ven-a-vernos">Cómo llegar</a>
         </div>
         <p class="hero__meta" data-reveal>
-          {site.address.street} · Nerja
-          <span class="dot"></span>
-          <a href="#reconocimiento">Segundo premio · Ruta de la Tapa 2026</a>
+          <span>{site.address.street}</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>{site.hours.open.short} · {site.hours.open.slots[0]} y {site.hours.open.slots[1]}</span>
         </p>
-      </div>
-      <div class="hero__media" data-reveal>
-        <OliveTreeGrowth class="hero__ph" />
       </div>
     </div>
   </section>
 
-  <!-- 02 PRESENTACIÓN -->
-  <section class="section intro" id="el-olivo">
-    <div class="wrap intro__grid">
-      <div class="intro__copy">
-        <p class="eyebrow" data-reveal>El Olivo · Nerja</p>
-        <h2 class="display" data-reveal>Un rincón para comer, <em>compartir</em> y disfrutar.</h2>
-        <p class="lead" data-reveal>
-          Una tapería en Nerja donde la tradición mediterránea se encuentra con una cocina creativa y cercana.
-        </p>
-        <p class="note" data-reveal>Terraza y comedor interior.</p>
+  <!-- 02 EL OLIVO: la casa, contada con fotos de gente -->
+  <section class="section house" id="el-olivo" aria-labelledby="house-title">
+    <div class="wrap house__grid">
+      <div class="house__media">
+        <Photo foto={fotos.comedor} class="house__a" ratio="4 / 5" position="50% 45%" sizes="(min-width: 56rem) 34vw, 82vw" />
+        <figure class="house__b">
+          <Photo foto={fotos.equipo} ratio="3 / 4" position="50% 30%" sizes="(min-width: 56rem) 18vw, 46vw" />
+          <figcaption>Nuestro equipo</figcaption>
+        </figure>
       </div>
-      <div class="intro__media">
-        <Placeholder label="IMAGE PLACEHOLDER — INTERIOR / TERRAZA" src="/fotos/web/fotointerior.webp" position="50% 60%" alt="Ambiente en el interior de El Olivo, con clientes brindando" tone="clay" ratio="4 / 5" class="intro__a" />
+      <div class="house__copy">
+        <p class="eyebrow" data-reveal>El Olivo · Nerja</p>
+        <h2 class="display" id="house-title" data-reveal>Un rincón para comer, <em>compartir</em> y disfrutar.</h2>
+        <p class="lead" data-reveal>Una tapería en Nerja donde la tradición mediterránea se encuentra con una cocina creativa y cercana.</p>
+        <p class="house__text" data-reveal>
+          Aquí se viene a pedir al centro, a brindar por lo que haga falta y a alargar la sobremesa sin mirar el reloj.
+          Te atendemos como nos gusta que nos atiendan: de cerca, con calma y con ganas de que vuelvas.
+        </p>
+        <ul class="facts" data-reveal>
+          <li><span>Comedor</span>interior</li>
+          <li><span>Terraza</span>al aire libre</li>
+          <li><span>Platos</span>para compartir</li>
+        </ul>
       </div>
     </div>
   </section>
 
   </div>
 
-  <!-- 03 COCINA -->
-  <section class="section cocina">
+  <!-- 03 LA COCINA: editorial gastronómica sobre verde oliva · ÚNICO acceso a la carta desde la web -->
+  <section class="section cocina" id="cocina" aria-labelledby="cocina-title">
     <div class="wrap">
-      <p class="eyebrow eyebrow--light" data-reveal>La cocina</p>
-      <h2 class="display display--light" data-reveal>Nuestra manera de entender <em>la mesa.</em></h2>
+      <div class="cocina__grid">
+        <div class="cocina__copy">
+          <p class="eyebrow eyebrow--light" data-reveal>La cocina</p>
+          <h2 class="display display--light" id="cocina-title" data-reveal>Nuestra manera de entender <em>la mesa.</em></h2>
+          <p class="lead lead--light" data-reveal>
+            Tapas para descubrir, raciones para poner en el centro y algún dulce pecado para el final.
+            Producto, sabor y cocina cercana.
+          </p>
+          <a class="btn btn--cream" href="/carta" data-reveal>Descubrir la carta</a>
+        </div>
+        <div class="plates">
+          <div class="plates__col">
+            <figure>
+              <Photo foto={fotos.tapas} ratio="4 / 5" position="50% 55%" sizes="(min-width: 56rem) 17vw, 46vw" />
+              <figcaption>Tapas extras</figcaption>
+            </figure>
+            <figure>
+              <Photo foto={fotos.vitrina} ratio="1" position="40% 70%" sizes="(min-width: 56rem) 17vw, 46vw" />
+              <figcaption>En la barra</figcaption>
+            </figure>
+          </div>
+          <div class="plates__col plates__col--shift">
+            <figure>
+              <Photo foto={fotos.compartirCubiertos} ratio="1" position="60% 65%" sizes="(min-width: 56rem) 17vw, 46vw" />
+              <figcaption>Aquí se comparte</figcaption>
+            </figure>
+            <figure>
+              <Photo foto={fotos.wok} ratio="4 / 5" position="50% 40%" sizes="(min-width: 56rem) 17vw, 46vw" />
+              <figcaption>Solo para ti</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
       <ol class="pillars">
         {pillars.map((p, i) => (
           <li data-reveal style={`--d:${i * 70}ms`}>
@@ -71,122 +126,133 @@ import { site, award, pillars } from '../data/site';
   </section>
 
   <!-- 04 RECONOCIMIENTO -->
-  <section class="section award" id="reconocimiento">
+  <section class="section award" id="reconocimiento" aria-labelledby="award-title">
     <div class="wrap award__grid">
-      <div class="award__num" aria-hidden="true" data-reveal>{award.number}</div>
       <div class="award__copy">
-        <p class="eyebrow" data-reveal>{award.place} · {award.event}</p>
-        <h2 class="display" data-reveal>{award.kicker}</h2>
-        <p class="award__dish" data-reveal>
-          {award.dish.map((l) => <span>{l}</span>)}
-        </p>
+        <div class="award__num" aria-hidden="true" data-reveal>{award.number}</div>
+        <p class="eyebrow" data-reveal>{award.place} · {award.event} · {award.year}</p>
+        <h2 class="display" id="award-title" data-reveal>{award.kicker}</h2>
         <p class="lead" data-reveal>{award.text}</p>
-        <p class="note" data-reveal>Reconocimiento confirmado por el Ayuntamiento de Nerja.</p>
+        <p class="note" data-reveal>{award.note}</p>
       </div>
-      <Placeholder label="IMAGE PLACEHOLDER — AWARD" alt="Rollito de merluza relleno de langostino en salsa de puerros" tone="clay" ratio="4 / 5" class="award__ph" />
-    </div>
-  </section>
 
-  <!-- 05 CARTA + QR -->
-  <section class="section carta-in wood" id="carta">
-    <div class="wrap carta-in__grid">
-      <div>
-        <p class="eyebrow eyebrow--light" data-reveal>Sin PDF, sin esperas</p>
-        <h2 class="display display--xl display--light" data-reveal>La carta</h2>
-        <p class="lead lead--light" data-reveal>Descubre nuestra propuesta gastronómica.</p>
-        <a class="btn btn--cream" href="/carta" data-reveal>Ver carta</a>
-      </div>
-      <div class="qrbox" data-reveal>
-        <Qr tone="light" />
-        <div>
-          <h3>Tu mesa. Tu carta.</h3>
-          <p>Escanea y descubre nuestra carta desde tu móvil.</p>
-        </div>
+      <div class="award__side">
+        {award.image && <Photo foto={award.image} class="award__photo" ratio="4 / 5" sizes="(min-width: 56rem) 36vw, 92vw" />}
+        <!-- "Ficha" de la tapa premiada, con el lenguaje de la carta física -->
+        <article class="ticket" data-reveal aria-label="Tapa premiada">
+          <p class="ticket__event">{award.event}<span>{award.year}</span></p>
+          <img class="ticket__mark" src="/brand/olivo-marca.png" alt="" width="64" height="64" loading="lazy" />
+          <h3 class="ticket__dish">
+            <span>{award.dish[0]}</span>
+            <small>{award.dish.slice(1).join(' ')}</small>
+          </h3>
+          <p class="ticket__place"><span>{award.place}</span></p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 06 RESEÑAS -->
-  <section class="section reviews" id="resenas">
-    <div class="wrap">
-      <div class="reviews__head">
-        <h2 class="display" data-reveal>Lo dicen quienes ya han pasado por <em>El Olivo.</em></h2>
+
+  <!-- 05 OPINIONES: valoración real de Google (sin testimonios inventados) -->
+  <section class="section reviews" id="resenas" aria-labelledby="reviews-title">
+    <div class="wrap reviews__grid">
+      <div class="reviews__copy">
+        <p class="eyebrow" data-reveal>Opiniones</p>
+        <h2 class="display" id="reviews-title" data-reveal>Lo dicen quienes ya han pasado por <em>El Olivo.</em></h2>
         <div class="score" data-reveal>
-          <strong>{site.rating.value} <span>★</span></strong>
-          <span>{site.rating.count} reseñas en Google</span>
+          <strong>{site.rating.value}</strong>
+          <span class="score__stars" aria-hidden="true">★★★★★</span>
+          <span class="score__label">de 5 en Google · {site.rating.count} reseñas</span>
         </div>
-      </div>
-      <div class="quotes">
-        {[0, 1, 2].map((i) => (
-          <blockquote data-reveal style={`--d:${i * 80}ms`}>
-            <p>“[ Reseña de cliente ]”</p>
-            <footer>— Nombre · Google</footer>
-          </blockquote>
-        ))}
-      </div>
-      <a class="btn btn--ghost" href={site.reviewsUrl}>Ver reseñas</a>
-
-      <!-- 07 TARJETA -->
-      <div class="rcard">
-        <div class="rcard__copy" data-reveal>
-          <p class="eyebrow">Después de la sobremesa</p>
-          <h3 class="display display--sm">Si disfrutaste de la experiencia, <em>cuéntaselo a otros.</em></h3>
-        </div>
-        <div class="rcard__mock" data-reveal>
-          <div class="rcard__card">
-            <span class="rcard__label">[ TARJETA DE RESEÑAS — MOCKUP PLACEHOLDER ]</span>
-            <p class="rcard__brand">El Olivo</p>
-            <Qr tone="dark" class="qr--sm" />
+        {reviews.length > 0 && (
+          <div class="quotes">
+            {reviews.map((r, i) => (
+              <blockquote data-reveal style={`--d:${i * 80}ms`}>
+                <p>“{r.text}”</p>
+                <footer>— {r.author} · {r.source}</footer>
+              </blockquote>
+            ))}
           </div>
+        )}
+        <p class="reviews__ask" data-reveal>¿Ya nos has visitado? Nos encantará leer qué tal fue.</p>
+        <div class="hero__cta" data-reveal>
+          <a class="btn" href={site.reviewsUrl} target="_blank" rel="noopener">Ver opiniones en Google</a>
         </div>
       </div>
+      <Photo foto={fotos.brindis} class="reviews__photo" ratio="4 / 5" position="50% 60%" sizes="(min-width: 56rem) 34vw, 92vw" />
     </div>
   </section>
 
-  <!-- 08 GALERÍA -->
-  <section class="section gallery">
+  <!-- 06 GALERÍA: collage editorial -->
+  <section class="section gallery" aria-labelledby="gallery-title">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Momentos</p>
-      <h2 class="display" data-reveal>Mesa, luz y <em>buena compañía.</em></h2>
-      <div class="gallery__grid">
-        <Placeholder label="[ FOOD IMAGE ]" tone="olive" class="g g1" data-reveal />
-        <Placeholder label="[ INTERIOR IMAGE ]" tone="stone" class="g g2" />
-        <Placeholder label="[ TERRACE IMAGE ]" tone="clay" class="g g3" />
-        <Placeholder label="[ DETAIL IMAGE ]" tone="sand" shape="round" class="g g4" />
-        <Placeholder label="[ FOOD IMAGE ]" tone="ink" class="g g5" />
-        <Placeholder label="[ PEOPLE / EXPERIENCE IMAGE ]" tone="olive" class="g g6" />
+      <div class="gallery__head">
+        <p class="eyebrow" data-reveal>Momentos</p>
+        <h2 class="display" id="gallery-title" data-reveal>Mesa, luz y <em>buena compañía.</em></h2>
+      </div>
+      <div class="collage">
+        <Photo foto={fotos.grupo} class="c c1" sizes="(min-width: 56rem) 58vw, 92vw" />
+        <Photo foto={fotos.cartaMadera} class="c c2" position="50% 55%" sizes="(min-width: 56rem) 22vw, 46vw" />
+        <Photo foto={fotos.equipoDos} class="c c3" position="50% 50%" sizes="(min-width: 56rem) 18vw, 46vw" />
+        <p class="c c4" data-reveal>Comedor, terraza y una mesa en la que siempre cabe <em>uno más.</em></p>
+<Photo foto={fotos.terraza} class="c c5" position="50% 66%" sizes="(min-width: 56rem) 42vw, 92vw" />
       </div>
     </div>
   </section>
 
-  <!-- 09 UBICACIÓN + HORARIOS -->
-  <section class="section visit" id="ven-a-vernos">
+  <!-- 07 UBICACIÓN + HORARIOS -->
+  <section class="section visit" id="ven-a-vernos" aria-labelledby="visit-title">
     <div class="wrap visit__grid">
       <div class="visit__info">
         <p class="eyebrow eyebrow--light" data-reveal>Nerja · Málaga</p>
-        <h2 class="display display--light" data-reveal>Ven a <em>vernos.</em></h2>
+        <h2 class="display display--light" id="visit-title" data-reveal>Ven a <em>vernos.</em></h2>
         <address class="visit__addr" data-reveal>
-          C. Fray Junípero Serra<br />29780 Nerja, Málaga
+          {site.address.street}<br />{site.address.postal} {site.address.city}, {site.address.region}
         </address>
         <p data-reveal><a class="visit__tel" href={site.phoneHref}>{site.phone}</a></p>
         <div class="hero__cta" data-reveal>
-          <a class="btn btn--cream" href={site.mapsUrl}>Cómo llegar</a>
+          <a class="btn btn--cream" href={site.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
           <a class="btn btn--ghost-light" href={site.phoneHref}>Llamar</a>
         </div>
 
         <div class="hours" data-reveal>
-          <p class="hours__flag">Horario provisional · pendiente de confirmar</p>
+          <h3 class="hours__title">Horario</h3>
           <div class="hours__row">
-            <h3>{site.hours.open.days}</h3>
+            <h4>{site.hours.open.days}</h4>
             <p>{site.hours.open.slots[0]}<br />{site.hours.open.slots[1]}</p>
           </div>
           <div class="hours__row hours__row--closed">
-            <h3>{site.hours.closed.days}</h3>
+            <h4>{site.hours.closed.days}</h4>
             <p>{site.hours.closed.label}</p>
           </div>
         </div>
       </div>
-      <Placeholder label="MAP PLACEHOLDER" alt="Mapa de ubicación de El Olivo Tapería en Nerja" tone="stone" class="visit__map" />
+
+      <!-- Mapa: no se carga nada de Google hasta que el visitante lo pide (rápido y respetuoso con la privacidad) -->
+      <div class="map" data-reveal>
+        <div class="map__face">
+          <img class="map__tree" src="/brand/olivo-grabado.png" alt="" loading="lazy" decoding="async" />
+          <p class="map__addr">{site.address.street}<br /><span>{site.address.postal} · {site.address.city}</span></p>
+          <button type="button" class="btn btn--cream map__load" data-map={site.mapsEmbed}>Ver el mapa aquí</button>
+          <a class="map__ext" href={site.mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
+
+  <script>
+    // Carga el mapa de Google solo cuando se pide
+    document.querySelector<HTMLButtonElement>('.map__load')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const box = btn.closest('.map')!;
+      const frame = document.createElement('iframe');
+      frame.src = btn.dataset.map!;
+      frame.title = 'Mapa de ubicación de El Olivo Tapería en Nerja';
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.allowFullscreen = true;
+      box.classList.add('map--live');
+      box.replaceChildren(frame);
+    });
+  </script>
 </Base>
