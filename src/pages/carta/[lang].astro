@@ -13,6 +13,13 @@ import { LANGS, type Lang } from '../../data/menu';
 import { ui } from '../../data/ui';
 import { buildSections } from '../../lib/menu';
 import '../../styles/carta.css';
+import { existsSync } from 'node:fs';
+
+// Versión ligera -720.webp para móvil (la genera `npm run fotos`), solo si existe.
+const small = (src: string) => {
+  const s720 = src.replace(/\.webp$/, '-720.webp');
+  return s720 !== src && existsSync(`public${s720}`) ? `${s720} 720w, ${src} 1400w` : undefined;
+};
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -87,7 +94,7 @@ const menuLd = {
 
         <Frame>
           {s.image?.src
-            ? <img class="cm-sec__img" src={s.image.src} alt={s.image.alt ?? s.title} loading="lazy" decoding="async" style={s.image.position ? `object-position:${s.image.position}` : undefined} />
+            ? <img class="cm-sec__img" src={s.image.src} srcset={small(s.image.src)} sizes="(min-width: 48rem) 44rem, 92vw" alt={s.image.alt ?? s.title} loading="lazy" decoding="async" style={s.image.position ? `object-position:${s.image.position}` : undefined} />
             : <Placeholder class="cm-sec__img" label={`IMAGE PLACEHOLDER — ${s.title.toUpperCase()}`} alt="" tone={tones[i % tones.length]} ratio="4 / 3" />}
         </Frame>
 

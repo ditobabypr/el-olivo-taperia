@@ -6,7 +6,6 @@
 export interface Foto { src: string; width: number; height: number; alt: string }
 
 export const fotos = {
-  rotulo: { src: '/fotos/web/fotohome.webp', width: 1400, height: 2489, alt: 'Rótulo iluminado de El Olivo Tapería en el comedor, con clientes cenando a la luz de las velas' },
   cartaMadera: { src: '/fotos/web/fotohome2.webp', width: 1152, height: 2048, alt: 'Carta de madera grabada de El Olivo junto a una copa de vino blanco y un plato de aceitunas' },
   comedor: { src: '/fotos/web/fotointerior.webp', width: 1400, height: 2489, alt: 'Comedor de El Olivo lleno de clientes levantando sus copas en un brindis' },
   grupo: { src: '/fotos/web/fotogrupo.webp', width: 1400, height: 788, alt: 'Un grupo numeroso de clientes y el equipo de El Olivo posando juntos y sonrientes en el comedor' },

@@ -1,5 +1,5 @@
 """
-Genera public/brand/olivo-raices.png a partir del árbol limpio public/brand/olivo-marca.png.
+Genera tools/fuentes-marca/olivo-raices.png a partir de tools/fuentes-marca/olivo-marca.png (la web usa la versión .webp de public/brand/).
 
   1. Prolonga el tronco (solo la franja B0–B1, donde el tronco está sin ramas) con suavizado.
   2. Dibuja raíces desde el contorno de la base, sin pintar nunca dentro del árbol.
@@ -13,8 +13,8 @@ y translateY ((CH-900)/CH).
 import math
 from PIL import Image, ImageDraw, ImageChops
 
-SRC = 'public/brand/olivo-marca.png'
-OUT = 'public/brand/olivo-raices.png'
+SRC = 'tools/fuentes-marca/olivo-marca.png'
+OUT = 'tools/fuentes-marca/olivo-raices.png'  # luego convertir a public/brand/olivo-raices.webp
 B0, B1 = 700, 815      # franja de tronco que se alarga
 DELTA = 110            # px que se alarga el tronco
 R = 360                # px de lienzo para las raíces
@@ -124,4 +124,4 @@ print('canvas', out.size)
 # vista previa (sobre crema / verde)
 prev = Image.new('RGB', (W, CH), (244, 238, 223)); prev.paste(Image.new('RGB', (W, CH - H), (47, 53, 26)), (0, H))
 o2 = out.copy(); o2.putalpha(o2.split()[3].point(lambda v: int(v * .9))); prev.paste(o2, (0, 0), o2)
-prev.crop((0, 600, W, CH)).save('tools/vista-previa-raices.png')
+prev.crop((0, 600, W, CH)).save('tools/fuentes-marca/vista-previa-raices.png')
