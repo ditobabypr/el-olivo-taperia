@@ -38,15 +38,15 @@ html:has(dialog[open]) { overflow: hidden; }
 .cm-app::before {
   content: ''; position: fixed; z-index: -1; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; pointer-events: none;
   background:
-    url('/brand/olivo-suave.png') no-repeat right -7rem bottom -2rem / min(26rem, 84vw),
+    url('/brand/olivo-suave.webp') no-repeat right -7rem bottom -2rem / min(26rem, 84vw),
     url('/brand/madera-clara.svg') center / cover,
     #dcc29d;
 }
 @media (min-width: 70rem) {
   .cm-app::before {
     background:
-      url('/brand/olivo-suave.png') no-repeat right 2rem bottom -3rem / 34rem,
-      url('/brand/olivo-suave.png') no-repeat left -6rem top 14rem / 28rem,
+      url('/brand/olivo-suave.webp') no-repeat right 2rem bottom -3rem / 34rem,
+      url('/brand/olivo-suave.webp') no-repeat left -6rem top 14rem / 28rem,
       url('/brand/madera-clara.svg') center / cover,
       #dcc29d;
   }
@@ -116,7 +116,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .cm-frame__mid--t { top: -.9rem; }
 .cm-frame__mid--b { bottom: -.9rem; transform: scaleY(-1); }
 .cm-sub { margin-top: 2rem; display: flex; align-items: center; gap: .6rem; font: italic 600 1.6rem/1.1 var(--serif); color: var(--olive); }
-.cm-sub::before { content: ''; flex: none; width: 1.8rem; height: 1.8rem; background: url('/brand/olivo-marca.png') center / contain no-repeat; }
+.cm-sub::before { content: ''; flex: none; width: 1.8rem; height: 1.8rem; background: url('/brand/olivo-marca.webp') center / contain no-repeat; }
 
 /* plato */
 .cm-list { margin-top: .35rem; }

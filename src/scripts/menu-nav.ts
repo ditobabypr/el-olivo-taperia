@@ -6,6 +6,7 @@
  *    que pueda alternar entre secciones),
  *  - la barra de categorías solo se desplaza si el botón activo queda fuera de la vista, y sin animación.
  */
+export {}; // módulo: evita que `top` choque con window.top en el comprobador de tipos
 const top = document.querySelector<HTMLElement>('.cm-top');
 const nav = document.querySelector<HTMLElement>('.cm-nav__scroll');
 const links = [...document.querySelectorAll<HTMLAnchorElement>('.cm-nav a')];

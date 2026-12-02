@@ -48,7 +48,8 @@ const menuLd = {
   })),
 };
 ---
-<Base title={u.pageTitle} description={u.pageDescription} lang={lang} splash={false} chrome={false} skipLabel={u.skip}>
+<Base title={u.pageTitle} description={u.pageDescription} lang={lang} splash={false} chrome={false} skipLabel={u.skip}
+  alternates={[...LANGS.map((l) => ({ lang: l, href: `/carta/${l}/` })), { lang: 'x-default', href: '/carta/' }]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(menuLd)} />
 
   <div class="cm-app">
@@ -71,7 +72,7 @@ const menuLd = {
 
     <section class="cm-mast">
       <div class="cm-mast__logo" aria-hidden="true">
-        <img src="/brand/olivo-arbol.png" alt="" width="559" height="526" />
+        <img src="/brand/olivo-arbol.webp" alt="" width="559" height="526" />
         <div><span class="cm-mast__name">EL OLIVO</span><span class="cm-mast__sub">Tapería - bar</span></div>
       </div>
       <h1 class="cm-mast__title">{u.menuTitle}</h1>

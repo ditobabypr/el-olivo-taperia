@@ -141,7 +141,7 @@ import { fotos } from '../data/fotos';
         <!-- "Ficha" de la tapa premiada, con el lenguaje de la carta física -->
         <article class="ticket" data-reveal aria-label="Tapa premiada">
           <p class="ticket__event">{award.event}<span>{award.year}</span></p>
-          <img class="ticket__mark" src="/brand/olivo-marca.png" alt="" width="64" height="64" loading="lazy" />
+          <img class="ticket__mark" src="/brand/olivo-marca.webp" alt="" width="64" height="64" loading="lazy" />
           <h3 class="ticket__dish">
             <span>{award.dish[0]}</span>
             <small>{award.dish.slice(1).join(' ')}</small>
@@ -231,7 +231,7 @@ import { fotos } from '../data/fotos';
       <!-- Mapa: no se carga nada de Google hasta que el visitante lo pide (rápido y respetuoso con la privacidad) -->
       <div class="map" data-reveal>
         <div class="map__face">
-          <img class="map__tree" src="/brand/olivo-grabado.png" alt="" loading="lazy" decoding="async" />
+          <img class="map__tree" src="/brand/olivo-grabado.webp" alt="" loading="lazy" decoding="async" />
           <p class="map__addr">{site.address.street}<br /><span>{site.address.postal} · {site.address.city}</span></p>
           <button type="button" class="btn btn--cream map__load" data-map={site.mapsEmbed}>Ver el mapa aquí</button>
           <a class="map__ext" href={site.mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps</a>

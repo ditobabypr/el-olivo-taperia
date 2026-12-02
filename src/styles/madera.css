@@ -47,7 +47,7 @@
 .tree-zone::before { content: ''; position: absolute; z-index: 0; pointer-events: none; opacity: .07;
   bottom: 0; left: -24vw; height: calc(var(--tree-h) * 1.5222); aspect-ratio: 883 / 1370;
   transform: translateY(34.31%); /* 470/1370: la fila 900 de la imagen coincide con el borde de la sección verde */
-  background: url('/brand/olivo-raices.png') no-repeat center / 100% 100%;
+  background: url('/brand/olivo-raices.webp') no-repeat center / 100% 100%;
   -webkit-mask-image: linear-gradient(to bottom, #000 var(--root-fade-from), transparent var(--root-fade-to));
           mask-image: linear-gradient(to bottom, #000 var(--root-fade-from), transparent var(--root-fade-to)); }
 .tree-zone > * { position: relative; z-index: 1; }
