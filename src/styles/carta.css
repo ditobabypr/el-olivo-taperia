@@ -39,7 +39,7 @@ html:has(dialog[open]) { overflow: hidden; }
   content: ''; position: fixed; z-index: -1; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; pointer-events: none;
   background:
     url('/brand/olivo-suave.webp') no-repeat right -7rem bottom -2rem / min(26rem, 84vw),
-    url('/brand/madera-clara.svg') center / cover,
+    url('/brand/madera-clara.svg') center / max(110%, calc(100lvh * 1.76)) auto, /* 10 % más que cover: los bordes del SVG (franja sin vetas) quedan fuera */
     #dcc29d;
 }
 @media (min-width: 70rem) {
@@ -47,7 +47,7 @@ html:has(dialog[open]) { overflow: hidden; }
     background:
       url('/brand/olivo-suave.webp') no-repeat right 2rem bottom -3rem / 34rem,
       url('/brand/olivo-suave.webp') no-repeat left -6rem top 14rem / 28rem,
-      url('/brand/madera-clara.svg') center / cover,
+      url('/brand/madera-clara.svg') center / max(110%, calc(100lvh * 1.76)) auto, /* 10 % más que cover: los bordes del SVG (franja sin vetas) quedan fuera */
       #dcc29d;
   }
 }

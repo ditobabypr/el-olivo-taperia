@@ -120,6 +120,9 @@ address { font-style: normal; }
 .is-open .nav__burger span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
 .menu { position: fixed; inset: var(--nav-h) 0 0 0; background: var(--olive); color: var(--cream); padding: 2rem var(--gutter) 2.5rem; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
 .menu[hidden] { display: none; }
+/* backdrop-filter convierte .nav en el bloque contenedor de sus hijos position:fixed: sin quitarlo, el menú quedaría
+   encerrado en los 60 px de la cabecera en vez de cubrir la pantalla */
+.nav.is-open { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--cream); }
 .menu nav { display: grid; }
 .menu nav a { display: flex; align-items: baseline; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(244,238,223,.15); font: 350 2.1rem/1.1 var(--serif); }
 .menu nav small { font: 500 .7rem var(--sans); letter-spacing: .2em; color: var(--clay-soft); }
