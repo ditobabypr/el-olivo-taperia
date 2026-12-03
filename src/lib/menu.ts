@@ -1,6 +1,6 @@
 import { categories, dishes, subcategories, type Dish, type Lang } from '../data/menu';
 
-export interface MenuGroup { id: string | null; title: string | null; dishes: Dish[] }
+export interface MenuGroup { id: string | null; title: string | null; note?: string; dishes: Dish[] }
 export interface MenuSection {
   id: string;
   number: number;
@@ -22,7 +22,7 @@ export function buildSections(lang: Lang): MenuSection[] {
     if (loose.length) groups.push({ id: null, title: null, dishes: loose });
     for (const s of subs) {
       const list = own.filter((d) => d.subcategory === s.id);
-      if (list.length) groups.push({ id: s.id, title: s.translations[lang], dishes: list });
+      if (list.length) groups.push({ id: s.id, title: s.translations[lang], note: s.note?.[lang], dishes: list });
     }
     return { id: c.id, number: i + 1, title: c.translations[lang].title, short: c.translations[lang].short, image: c.image, groups };
   }).filter((s) => s.groups.length > 0);
