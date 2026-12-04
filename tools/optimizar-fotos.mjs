@@ -17,6 +17,10 @@ const ALIAS = {
   tapasextra: 'tapas-extras',
 };
 const MAX_W = 1400;
+// recorte previo (fracción del alto que se quita por arriba), p. ej. para que la foto empiece justo en el rótulo
+const CROP_TOP = {
+  'web/terraza': 0.466,
+};
 
 for (const dir of ['carta', 'web']) {
   const src = join('fotos-originales', dir);
@@ -26,8 +30,15 @@ for (const dir of ['carta', 'web']) {
   for (const f of readdirSync(src).filter((n) => /\.(jpe?g|png|webp)$/i.test(n))) {
     const { name } = parse(f);
     const dest = join(out, `${ALIAS[name] ?? name}.webp`);
-    const info = await sharp(join(src, f)).rotate().resize({ width: MAX_W, withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest);
+    let input = await sharp(join(src, f)).rotate().toBuffer();
+    const cut = CROP_TOP[`${dir}/${name}`];
+    if (cut) {
+      const { width, height } = await sharp(input).metadata();
+      const top = Math.round(height * cut);
+      input = await sharp(input).extract({ left: 0, top, width, height: height - top }).toBuffer();
+    }
+    const info = await sharp(input).resize({ width: MAX_W, withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest);
     console.log(`${dir}/${f} → ${dest} (${Math.round(info.size / 1024)} KB, ${info.width}×${info.height})`);
-    await sharp(join(src, f)).rotate().resize({ width: 720, withoutEnlargement: true }).webp({ quality: 78 }).toFile(dest.replace(/\.webp$/, '-720.webp'));
+    await sharp(input).resize({ width: 720, withoutEnlargement: true }).webp({ quality: 78 }).toFile(dest.replace(/\.webp$/, '-720.webp'));
   }
 }

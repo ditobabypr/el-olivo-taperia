@@ -337,7 +337,33 @@ figcaption::before { content: ''; width: 1.4rem; height: 1px; background: curren
 .footer__legal a:hover { color: var(--cream); }
 @media (min-width: 48rem) { .footer__grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
 
+/* ───────── reservar por WhatsApp (botón flotante, móvil y ordenador) ───────── */
+.btn__icon { width: 1.05rem; height: 1.05rem; flex: none; }
+.wa-fab {
+  position: fixed; z-index: 40; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 3.25rem; padding: .5rem 1.25rem .5rem .55rem;
+  background: var(--olive); color: var(--cream); border: 1px solid rgba(244, 238, 223, .22); border-radius: 999px;
+  box-shadow: 0 14px 30px -14px rgba(31, 29, 24, .65), 0 2px 6px rgba(31, 29, 24, .18);
+  font: 500 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  transition: background .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+  animation: wa-in .6s var(--ease) .8s both;
+}
+.wa-fab__icon { width: 2.15rem; height: 2.15rem; padding: .45rem; flex: none; border-radius: 50%; background: var(--cream); color: var(--olive); }
+.wa-fab__long { display: none; }
+.wa-fab:hover { background: var(--clay); transform: translateY(-2px); box-shadow: 0 18px 34px -14px rgba(31, 29, 24, .7), 0 2px 6px rgba(31, 29, 24, .18); }
+.wa-fab:focus-visible { outline: 2px solid var(--clay-soft); outline-offset: 3px; }
+@keyframes wa-in { from { opacity: 0; transform: translateY(1rem); } }
+.intro-on .wa-fab, html:has(.menu:not([hidden])) .wa-fab { visibility: hidden; }
+/* el pie deja hueco para que el botón no tape el texto legal */
+.footer__legal { padding-bottom: 4.5rem; }
+@media (min-width: 48rem) {
+  .wa-fab { right: 2rem; bottom: 2rem; min-height: 3.5rem; padding-right: 1.5rem; }
+  .wa-fab__long { display: inline; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .wa-fab { animation: none; transition: none; }
+  .wa-fab:hover { transform: none; }
   .js .photo[data-reveal], .js .photo[data-reveal] img { clip-path: none; transform: none; transition: none; }
   .photo img, .nav { transition: none; }
   figure:hover .photo img, .collage .photo:hover img, .reviews__photo:hover img { transform: none; }

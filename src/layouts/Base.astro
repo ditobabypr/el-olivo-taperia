@@ -5,6 +5,7 @@ import '../styles/madera.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { intro } from '../config/intro';
 import { site } from '../data/site';
 
@@ -106,6 +107,12 @@ const jsonLd = {
       {chrome && <Nav />}
       <main id="main"><slot /></main>
       {chrome && <Footer />}
+      {chrome && (
+        <a class="wa-fab" href={site.whatsappHref} target="_blank" rel="noopener" aria-label="Reservar por WhatsApp (se abre en una pestaña nueva)">
+          <WhatsAppIcon class="wa-fab__icon" />
+          <span class="wa-fab__text" aria-hidden="true">Reservar<span class="wa-fab__long"> por WhatsApp</span></span>
+        </a>
+      )}
     </div>
     <script>
       const root = document.documentElement;

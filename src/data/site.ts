@@ -14,6 +14,8 @@ export const site = {
   address: { street: 'C. Fray Junípero Serra', postal: '29780', city: 'Nerja', region: 'Málaga', country: 'ES' },
   phone: '640 57 14 56',
   phoneHref: 'tel:+34640571456',
+  /** Reservas por WhatsApp: abre el chat con este mensaje ya escrito. Número sin espacios ni "+", con prefijo 34. */
+  whatsappHref: `https://wa.me/34640571456?text=${encodeURIComponent('¡Hola! Me gustaría reservar una mesa en El Olivo.')}`,
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=El+Olivo+Taper%C3%ADa+Calle+Fray+Jun%C3%ADpero+Serra+Nerja',
   /** Mapa incrustado (solo se carga si el visitante pulsa "Ver el mapa"). */
   mapsEmbed: 'https://www.google.com/maps?q=El+Olivo+Taper%C3%ADa,+C.+Fray+Jun%C3%ADpero+Serra,+29780+Nerja&output=embed',

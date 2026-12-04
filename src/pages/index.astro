@@ -8,6 +8,7 @@ import Photo from '../components/Photo.astro';
 import OliveTreeGrowth from '../components/OliveTreeGrowth.astro';
 import { site, award, pillars, reviews } from '../data/site';
 import { fotos } from '../data/fotos';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 ---
 <Base>
   <!-- 01 HERO + 02 EL OLIVO comparten el olivo de fondo (.tree-zone) -->
@@ -92,7 +93,7 @@ import { fotos } from '../data/fotos';
         <div class="plates">
           <div class="plates__col">
             <figure>
-              <Photo foto={fotos.tapas} ratio="4 / 5" position="50% 55%" sizes="(min-width: 56rem) 17vw, 46vw" />
+              <Photo foto={fotos.tapas} ratio="4 / 5" position="72% 62%" sizes="(min-width: 56rem) 17vw, 46vw" />
               <figcaption>Tapas extras</figcaption>
             </figure>
             <figure>
@@ -195,7 +196,7 @@ import { fotos } from '../data/fotos';
         <Photo foto={fotos.cartaMadera} class="c c2" position="50% 55%" sizes="(min-width: 56rem) 22vw, 46vw" />
         <Photo foto={fotos.equipoDos} class="c c3" position="50% 50%" sizes="(min-width: 56rem) 18vw, 46vw" />
         <p class="c c4" data-reveal>Comedor, terraza y una mesa en la que siempre cabe <em>uno más.</em></p>
-<Photo foto={fotos.terraza} class="c c5" position="50% 66%" sizes="(min-width: 56rem) 42vw, 92vw" />
+<Photo foto={fotos.terraza} class="c c5" position="50% 0%" sizes="(min-width: 56rem) 42vw, 92vw" />
       </div>
     </div>
   </section>
@@ -213,6 +214,7 @@ import { fotos } from '../data/fotos';
         <div class="hero__cta" data-reveal>
           <a class="btn btn--cream" href={site.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
           <a class="btn btn--ghost-light" href={site.phoneHref}>Llamar</a>
+          <a class="btn btn--ghost-light" href={site.whatsappHref} target="_blank" rel="noopener"><WhatsAppIcon class="btn__icon" />Reservar por WhatsApp</a>
         </div>
 
         <div class="hours" data-reveal>

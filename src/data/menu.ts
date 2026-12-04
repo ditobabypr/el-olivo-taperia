@@ -91,7 +91,7 @@ export interface Subcategory {
 
 export const categories: Category[] = [
   {
-    image: { src: '/fotos/carta/tapas-extras.webp', position: '50% 55%' },
+    image: { src: '/fotos/carta/tapas-extras.webp', position: '50% 58%' },
     id: 'tapas-extras', order: 1,
     translations: {
       es: { title: 'Tapas extras', short: 'Tapas extras' },
@@ -118,7 +118,7 @@ export const categories: Category[] = [
     },
   },
   {
-    image: { src: '/fotos/carta/solo-para-ti.webp', position: '50% 65%' },
+    image: { src: '/fotos/carta/solo-para-ti.webp', position: '0% 60%' },
     id: 'solo-para-ti', order: 4,
     translations: {
       es: { title: 'Solo para ti', short: 'Solo para ti' },
@@ -127,7 +127,7 @@ export const categories: Category[] = [
     },
   },
   {
-    image: { src: '/fotos/carta/aqui-se-comparte.webp', position: '50% 50%' },
+    image: { src: '/fotos/carta/aqui-se-comparte.webp', position: '50% 58%' },
     id: 'aqui-se-comparte', order: 5,
     translations: {
       es: { title: 'Aquí se comparte', short: 'Aquí se comparte' },
